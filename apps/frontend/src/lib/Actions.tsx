@@ -64,6 +64,15 @@ export const availableActions: ActionI[] = [
     category: "Data",
   },
   {
+    id: "gemini-ai",
+    name: "Gemini",
+    type: "geminiNodeType",
+    application: "Gemini",
+    description: "Execute LLM calls with Google Gemini models",
+    icon: <Database className="w-5 h-5" />,
+    category: "Data",
+  },
+  {
     id: "webhook-call",
     name: "Call Webhook",
     type: "WebHookNodeType",

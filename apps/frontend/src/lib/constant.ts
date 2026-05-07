@@ -1,4 +1,36 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+const geminiFields = [
+  {
+    name: "useOutputFromPreviousNode",
+    label: "Use Output from Previous Node",
+    type: "toggle",
+    required: false,
+    defaultValue: false,
+    description: "Use the previous node's output as the prompt (useful for processing emails, webhooks, etc.)",
+    autoPopulateField: "prompt",
+    autoPopulateTemplate: "{{previousNode.content}}"
+  },
+  {
+    name: "prompt",
+    label: "Prompt",
+    type: "textarea",
+    required: true,
+    placeholder: "Enter your prompt... Or use {{previousNode.content}} to reference previous output",
+    description: "The prompt for Gemini. Supports dynamic templates like {{previousNode.content}} or {{previousNode.data}}"
+  },
+  {
+    name: "model",
+    label: "Model",
+    type: "select",
+    required: true,
+    options: [
+      "gemini-2.5-flash",
+      "gemini-2.5-pro",
+      "gemini-3-flash-preview"
+    ],
+  }
+];
+
 export const actionSchemas: Record<string, any> = {
   Telegram: {
     fields: [
@@ -109,6 +141,14 @@ export const actionSchemas: Record<string, any> = {
         ],
       }
     ]
+  },
+
+  Gemini: {
+    fields: geminiFields
+  },
+
+  geminiNodeType: {
+    fields: geminiFields
   },
 
   WebHookNodeType: {

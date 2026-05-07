@@ -50,6 +50,7 @@ flowchart LR
         N4[OpenAI API]
         N5[OpenRouter API]
         N6[Resend API]
+        N7[Gemini API]
     end
     
     A -->|HTTPS| B
@@ -66,6 +67,7 @@ flowchart LR
     E -->|Execute| N4
     E -->|Execute| N5
     E -->|Execute| N6
+    E -->|Execute| N7
     
     D -->|Metrics| M1
     E -->|Metrics| M1

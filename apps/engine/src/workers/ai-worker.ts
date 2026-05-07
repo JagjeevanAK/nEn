@@ -9,6 +9,7 @@ export const createChildLogger = (executionId: string) => {
 };
 import { createOpenAI } from "@ai-sdk/openai";
 import { generateText } from "ai";
+import { GoogleGenAI } from "@google/genai";
 
 const tracer = trace.getTracer("nen-engine");
 
@@ -91,9 +92,37 @@ async function callOpenRouter(payload: AITaskPayload): Promise<LLMResponse> {
     };
 }
 
+async function callGemini(payload: AITaskPayload): Promise<LLMResponse> {
+    const gemini = new GoogleGenAI({
+        apiKey: payload.apiKey,
+    });
+
+    const response = await gemini.models.generateContent({
+        model: payload.model,
+        contents: payload.prompt,
+        config: {
+            temperature: payload.temperature,
+            maxOutputTokens: payload.maxTokens,
+        },
+    });
+
+    return {
+        success: true,
+        content: response.text ?? "",
+        usage: {
+            inputTokens: response.usageMetadata?.promptTokenCount ?? 0,
+            outputTokens: response.usageMetadata?.candidatesTokenCount ?? 0,
+            totalTokens: response.usageMetadata?.totalTokenCount ?? 0,
+        },
+        model: payload.model,
+    };
+}
+
 async function processAITask(payload: AITaskPayload): Promise<LLMResponse> {
     if (payload.provider === "openrouter") {
         return await callOpenRouter(payload);
+    } else if (payload.provider === "gemini") {
+        return await callGemini(payload);
     } else {
         return await callOpenAI(payload);
     }

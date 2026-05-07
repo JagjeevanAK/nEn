@@ -18,6 +18,7 @@
     "typescript": "^5"
   },
   "dependencies": {
+    "@google/genai": "^1.52.0",
     "@ai-sdk/openai": "^2.0.75",
     "@nen/config": "workspace:*",
     "@nen/db": "workspace:*",

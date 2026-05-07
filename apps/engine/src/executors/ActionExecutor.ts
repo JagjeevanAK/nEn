@@ -152,6 +152,13 @@ export class ActionExecutor {
             previousOutputs
           );
 
+        case "geminiNodeType":
+          return await this.executeGeminiAction(
+            parameters,
+            credConfig,
+            previousOutputs
+          );
+
         case "ResendNodeType":
           return await this.executeResendAction(
             parameters,
@@ -275,6 +282,60 @@ export class ActionExecutor {
       };
     } catch (error: any) {
       throw new Error(`OpenRouter action failed: ${error.message}`);
+    }
+  }
+
+  private async executeGeminiAction(
+    params: any,
+    credConfig: any,
+    context: any
+  ) {
+    console.log("==== GEMINI ACTION ====");
+    console.log("1.", credConfig);
+    console.log("2.", context);
+    console.log("3.", params);
+
+    if (!credConfig || !credConfig.data?.apiKey) {
+      throw new Error("Gemini API key not configured");
+    }
+
+    const taskId = uuidv4();
+    console.log(`Generated task ID: ${taskId}`);
+
+    const resolvedPrompt = this.resolveDynamicValue(params.prompt, context);
+
+    const taskPayload = {
+      taskId,
+      prompt: resolvedPrompt,
+      model: params.model || "gemini-2.5-flash",
+      temperature: params.temperature || 0.7,
+      maxTokens: params.maxTokens || 1000,
+      tools: params.tools || [],
+      apiKey: credConfig.data.apiKey,
+      provider: "gemini",
+      context: context,
+      timestamp: new Date().toISOString(),
+    };
+
+    try {
+      const job = await this.aiQueue.add(taskId, taskPayload);
+
+      const result = await job.waitUntilFinished(this.queueEvents, 120000);
+
+      if (!result.success) {
+        throw new Error(result.error || "AI task failed");
+      }
+
+      return {
+        success: true,
+        taskId,
+        actionType: "geminiNodeType",
+        content: result.content,
+        data: result,
+        completedAt: new Date().toISOString(),
+      };
+    } catch (error: any) {
+      throw new Error(`Gemini action failed: ${error.message}`);
     }
   }
 
