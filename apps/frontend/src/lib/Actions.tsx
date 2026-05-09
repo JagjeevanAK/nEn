@@ -6,6 +6,7 @@ import {
   ArrowLeft,
   Database,
   Mail,
+  MessageCircle,
   MessageSquare,
   Send,
   Webhook,
@@ -28,12 +29,29 @@ export interface ActionI {
 // eslint-disable-next-line react-refresh/only-export-components
 export const availableActions: ActionI[] = [
   {
+    id: "echo",
+    name: "Echo / Debug",
+    type: "EchoNodeType",
+    description: "Returns trigger data as output — no credentials needed. Perfect for testing.",
+    icon: <span>🔁</span>,
+    category: "Debug",
+  },
+  {
     id: "telegram-message",
     name: "Telegram",
     type: "TelegramNodeType",
     application: "Telegram",
     description: "Send a message to a Telegram chat",
     icon: <MessageSquare className="w-5 h-5" />,
+    category: "Communication",
+  },
+  {
+    id: "whatsapp-message",
+    name: "WhatsApp",
+    type: "WhatsAppNodeType",
+    application: "WhatsApp",
+    description: "Send a message via WhatsApp using Twilio",
+    icon: <MessageCircle className="w-5 h-5" />,
     category: "Communication",
   },
   {

@@ -68,7 +68,7 @@ export interface WorkflowState {
   loadTriggers: () => Promise<void>;
   loadUserCredentials: () => Promise<void>;
 
-  addActionNode: (actionData: any, position?: { x: number; y: number }) => void; 
+  addActionNode: (actionData: any, position?: { x: number; y: number }) => void;
 
 
   ws: WebSocket | null;
@@ -139,9 +139,11 @@ export const useWorkflowStore = create<WorkflowState>()(
       },
 
       setIsWorkflowActive: (active) => {
+        console.log("Toggle Workflow Active:", active);
         set({ isWorkflowActive: active });
       },
       setProjectName: (name) => {
+        console.log("Set Project Name:", name);
         set({ projectName: name });
       },
       setProjectDescription: (description) => {
@@ -223,25 +225,25 @@ export const useWorkflowStore = create<WorkflowState>()(
         set((state) => {
           const updatedNodes = state.nodes.filter(node => node.id !== nodeId);
           const updatedEdges = state.edges.filter(edge => edge.source !== nodeId && edge.target !== nodeId);
-          
+
           // Check if the deleted node was a trigger
           const deletedNode = state.nodes.find(node => node.id === nodeId);
           const isTriggerNode = deletedNode && (
-            deletedNode.type === 'manualTrigger' || 
-            deletedNode.type === 'webhookTrigger' || 
+            deletedNode.type === 'manualTrigger' ||
+            deletedNode.type === 'webhookTrigger' ||
             deletedNode.type === 'scheduleTrigger'
           );
-          
+
           // Check if there are any remaining trigger nodes
-          const hasRemainingTriggers = updatedNodes.some(node => 
-            node.type === 'manualTrigger' || 
-            node.type === 'webhookTrigger' || 
+          const hasRemainingTriggers = updatedNodes.some(node =>
+            node.type === 'manualTrigger' ||
+            node.type === 'webhookTrigger' ||
             node.type === 'scheduleTrigger'
           );
-          
+
           // Check if there's already an addTrigger node
           const hasAddTriggerNode = updatedNodes.some(node => node.type === 'addTrigger');
-          
+
           // If a trigger was deleted and no triggers remain and no addTrigger node exists, add it back
           if (isTriggerNode && !hasRemainingTriggers && !hasAddTriggerNode) {
             const addTriggerNode: Node = {
@@ -254,13 +256,13 @@ export const useWorkflowStore = create<WorkflowState>()(
               },
               position: { x: 0, y: 50 },
             };
-            
+
             return {
               nodes: [...updatedNodes, addTriggerNode],
               edges: updatedEdges
             };
           }
-          
+
           return {
             nodes: updatedNodes,
             edges: updatedEdges
@@ -431,7 +433,7 @@ export const useWorkflowStore = create<WorkflowState>()(
             const workflowEvent: WorkflowEvent = JSON.parse(event.data);
 
             set((state) => {
-              const newNodeStatus = new Map(state.nodeStatuses); 
+              const newNodeStatus = new Map(state.nodeStatuses);
 
               switch (workflowEvent.status) {
                 case "started":

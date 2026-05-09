@@ -32,6 +32,89 @@ const geminiFields = [
 ];
 
 export const actionSchemas: Record<string, any> = {
+  EchoNodeType: {
+    fields: [
+      {
+        name: "message",
+        label: "Message",
+        type: "text",
+        required: false,
+        placeholder: "Hello from nEn! 👋",
+        description: "A custom message to include in the output. Leave blank to use the default.",
+      },
+      {
+        name: "label",
+        label: "Label",
+        type: "text",
+        required: false,
+        placeholder: "Echo",
+        description: "A label to identify this node's output.",
+      },
+    ],
+  },
+
+  WhatsApp: {
+    fields: [
+      {
+        name: "useOutputFromPreviousNode",
+        label: "Use Output from Previous Node",
+        type: "toggle",
+        required: false,
+        defaultValue: false,
+        description: "Use the previous node's output as the message body",
+        autoPopulateField: "message",
+        autoPopulateTemplate: "{{previousNode.content}}"
+      },
+      {
+        name: "to",
+        label: "To (Phone Number)",
+        type: "text",
+        required: true,
+        placeholder: "+919876543210",
+        description: "Recipient phone number with country code (e.g. +91 for India). Must have WhatsApp."
+      },
+      {
+        name: "message",
+        label: "Message",
+        type: "textarea",
+        required: true,
+        placeholder: "Hello from nEn! 🚀\nOr use {{previousNode.content}} for dynamic data",
+        description: "The message to send via WhatsApp. Supports dynamic templates like {{previousNode.content}}"
+      }
+    ]
+  },
+
+  WhatsAppNodeType: {
+    fields: [
+      {
+        name: "useOutputFromPreviousNode",
+        label: "Use Output from Previous Node",
+        type: "toggle",
+        required: false,
+        defaultValue: false,
+        description: "Use the previous node's output as the message body",
+        autoPopulateField: "message",
+        autoPopulateTemplate: "{{previousNode.content}}"
+      },
+      {
+        name: "to",
+        label: "To (Phone Number)",
+        type: "text",
+        required: true,
+        placeholder: "+919876543210",
+        description: "Recipient phone number with country code (e.g. +91 for India). Must have WhatsApp."
+      },
+      {
+        name: "message",
+        label: "Message",
+        type: "textarea",
+        required: true,
+        placeholder: "Hello from nEn! 🚀\nOr use {{previousNode.content}} for dynamic data",
+        description: "The message to send via WhatsApp. Supports dynamic templates like {{previousNode.content}}"
+      }
+    ]
+  },
+
   Telegram: {
     fields: [
       {
