@@ -21,7 +21,7 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 RUN bun install
-RUN bunx --bun prisma generate --schema=packages/db/prisma/schema.prisma
+RUN bun run packages/db/node_modules/.bin/prisma generate --schema=packages/db/prisma/schema.prisma
 
 COPY apps/frontend ./apps/frontend
 

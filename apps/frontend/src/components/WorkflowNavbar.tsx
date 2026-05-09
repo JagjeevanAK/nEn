@@ -135,6 +135,17 @@ export function WorkflowNavbar({
     };
   }, [disconnectWebSocket]);
 
+  const [localActive, setLocalActive] = useState(isActive);
+
+  useEffect(() => {
+    setLocalActive(isActive);
+  }, [isActive]);
+
+  const handleToggle = (checked: boolean) => {
+    setLocalActive(checked);
+    onActiveToggle?.(checked);
+  };
+
   return (
     <nav className="w-full flex items-center justify-between py-2 px-3 mt-1 border-b bg-white">
       <div className="flex items-center gap-2">
@@ -166,17 +177,33 @@ export function WorkflowNavbar({
 
       <div className="flex items-center gap-4">
         <div className="flex items-center gap-2">
-          <span className="text-sm font-medium text-gray-700 hidden sm:inline">
-            Active
+          <span className="text-xs font-bold text-gray-400 uppercase tracking-wider hidden sm:inline mr-1">
+            Status
           </span>
-          <Switch
-            checked={isActive}
-            onCheckedChange={onActiveToggle}
-            className="data-[state=checked]:bg-teal-500"
-          />
-          <span className="text-xs text-gray-500 sm:hidden">
-            {isActive ? "On" : "Off"}
-          </span>
+          <div className="flex items-center gap-1 bg-neutral-100 p-1 rounded-lg border border-neutral-200">
+            <button
+              type="button"
+              onClick={() => handleToggle(true)}
+              className={`px-3 py-1.5 text-xs font-bold rounded-md transition-all cursor-pointer ${
+                localActive 
+                  ? "bg-teal-600 text-white shadow-md" 
+                  : "text-neutral-500 hover:bg-neutral-200"
+              }`}
+            >
+              ON
+            </button>
+            <button
+              type="button"
+              onClick={() => handleToggle(false)}
+              className={`px-3 py-1.5 text-xs font-bold rounded-md transition-all cursor-pointer ${
+                !localActive 
+                  ? "bg-neutral-500 text-white shadow-md" 
+                  : "text-neutral-500 hover:bg-neutral-200"
+              }`}
+            >
+              OFF
+            </button>
+          </div>
         </div>
 
         <Dialog open={isDialogOpen} onOpenChange={handleDialogOpenChange}>

@@ -14,7 +14,7 @@ COPY apps/backend/package.json ./apps/backend/package.json
 COPY packages ./packages
 
 RUN bun install
-RUN bunx --bun prisma generate --schema=packages/db/prisma/schema.prisma
+RUN bun run packages/db/node_modules/.bin/prisma generate --schema=packages/db/prisma/schema.prisma
 
 COPY apps/backend ./apps/backend
 

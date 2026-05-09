@@ -72,7 +72,7 @@ const CreateWorkflowContent = () => {
       // Clear the navigation state to prevent reset on subsequent renders
       window.history.replaceState({}, document.title);
     }
-    
+
     loadTriggers();
     loadUserCredentials();
     // eslint-disable-next-line react-hooks/exhaustive-deps
