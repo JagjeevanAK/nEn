@@ -8,13 +8,21 @@ const createCredentialsSchema = z.object({
   application: z.string().optional(),
   apiName: z.string().optional(),
   data: z.object({
+    // Telegram
     accessToken: z.string().optional(),
     baseUrl: z.string().optional(),
+    // OpenAI / OpenRouter / Gemini
     apiKey: z.string().optional(),
     organizationId: z.string().optional(),
     url: z.string().optional(),
     allowedHttpRequestDomains: z.string().optional(),
     allowedDomains: z.string().optional(),
+    httpReferer: z.string().optional(),
+    xTitle: z.string().optional(),
+    // WhatsApp (Twilio)
+    accountSid: z.string().optional(),
+    authToken: z.string().optional(),
+    fromNumber: z.string().optional(),
   }),
 });
 
@@ -26,13 +34,21 @@ const updateCredentialsSchema = z.object({
   application: z.string().optional(),
   data: z
     .object({
+      // Telegram
       accessToken: z.string().optional(),
       baseUrl: z.string().optional(),
+      // OpenAI / OpenRouter / Gemini
       apiKey: z.string().optional(),
       organizationId: z.string().optional(),
       url: z.string().optional(),
       allowedHttpRequestDomains: z.string().optional(),
       allowedDomains: z.string().optional(),
+      httpReferer: z.string().optional(),
+      xTitle: z.string().optional(),
+      // WhatsApp (Twilio)
+      accountSid: z.string().optional(),
+      authToken: z.string().optional(),
+      fromNumber: z.string().optional(),
     })
     .partial()
     .optional(),
