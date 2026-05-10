@@ -14,10 +14,12 @@ datasource db {
 
 enum Application {
   Telegram
-  whatsapp
+  WhatsApp
   OpenAi
-  gmail
-  resend
+  OpenRouter
+  Gemini
+  Gmail
+  Resend
 }
 
 enum ExecutionStatus {
