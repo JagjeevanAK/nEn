@@ -56,7 +56,7 @@ export const NodeDataSchema = z.object({
   label: z.string(),
   actionType: z.string().optional(),
   application: z.string().optional(),
-  credentials: UserCredentialsSchema.optional(),
+  credentials: UserCredentialsSchema.nullable().optional(),
   description: z.string().optional(),
   triggerId: z.string().optional(),
   triggerType: z.string().optional(),

@@ -166,6 +166,16 @@ export class ActionExecutor {
             previousOutputs
           );
 
+        case "EchoNodeType":
+          return this.executeEchoAction(parameters, previousOutputs);
+
+        case "WhatsAppNodeType":
+          return await this.executeWhatsAppAction(
+            parameters,
+            credConfig,
+            previousOutputs
+          );
+
         default:
           throw new Error(`Unknown action type: ${actionType}`);
       }
@@ -635,6 +645,120 @@ export class ActionExecutor {
         error,
       });
       throw new Error(`Resend email failed: ${error.message}`);
+    }
+  }
+
+  private executeEchoAction(params: any, context: any): any {
+    const message = this.resolveDynamicValue(params?.message || "Hello from nEn! 👋", context);
+    const label = params?.label || "Echo";
+
+    const output = {
+      success: true,
+      actionType: "EchoNodeType",
+      label,
+      message,
+      echoedAt: new Date().toISOString(),
+      receivedContext: context,
+    };
+
+    console.log("=== ECHO ACTION OUTPUT ===");
+    console.log(JSON.stringify(output, null, 2));
+    console.log("==========================");
+
+    return output;
+  }
+
+  private async executeWhatsAppAction(
+    params: any,
+    credConfig: any,
+    context: any
+  ): Promise<any> {
+    console.log("=== WHATSAPP ACTION DEBUG ===");
+
+    const accountSid = credConfig?.data?.accountSid;
+    const authToken = credConfig?.data?.authToken;
+    const fromNumber = credConfig?.data?.fromNumber || "+14155238886";
+
+    if (!accountSid || !authToken) {
+      throw new Error(
+        "WhatsApp (Twilio) credentials not configured. " +
+        "Please add your Twilio Account SID and Auth Token in the Credentials tab."
+      );
+    }
+
+    const toRaw = this.resolveDynamicValue(params.to, context);
+    const message = this.resolveDynamicValue(params.message, context);
+
+    // Sanitize numbers: remove spaces, dashes, parentheses and ensure whatsapp: prefix
+    const sanitize = (num: string) => {
+      if (!num) return "";
+      const clean = num.replace(/[\s\-\(\)]/g, "");
+      const withPlus = clean.startsWith("+") ? clean : `+${clean}`;
+      return clean.startsWith("whatsapp:") ? clean : `whatsapp:${withPlus}`;
+    };
+
+    const to = sanitize(toRaw);
+    const from = sanitize(fromNumber);
+
+    console.log("--- TWILIO DEBUG ---");
+    console.log("TO_FINAL:   ", `"${to}"`);
+    console.log("FROM_FINAL: ", `"${from}"`);
+    console.log("MESSAGE:    ", message.substring(0, 50));
+    console.log("--------------------");
+
+    if (from.includes(to.replace("whatsapp:", ""))) {
+       throw new Error("CRITICAL: Your 'From Number' in credentials looks like your personal number. It MUST be the Twilio Sandbox number (e.g., +14155238886).");
+    }
+
+    const twilioUrl = `https://api.twilio.com/2010-04-01/Accounts/${accountSid}/Messages.json`;
+
+    try {
+      const params = new URLSearchParams();
+      params.append("To", to);
+      params.append("From", from);
+      params.append("Body", message);
+
+      const response = await axios.post(
+        twilioUrl,
+        params.toString(),
+        {
+          auth: {
+            username: accountSid,
+            password: authToken,
+          },
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+          },
+          timeout: 15000,
+        }
+      );
+
+      console.log("Twilio API Response:", response.data);
+
+      return {
+        success: true,
+        sentAt: new Date().toISOString(),
+        actionType: "WhatsAppNodeType",
+        data: {
+          messageSid: response.data.sid,
+          to: response.data.to,
+          from: response.data.from,
+          status: response.data.status,
+          body: response.data.body,
+        },
+      };
+    } catch (error: any) {
+      console.log("Twilio WhatsApp Error Details:", {
+        status: error.response?.status,
+        statusText: error.response?.statusText,
+        data: error.response?.data,
+        message: error.message,
+      });
+      throw new Error(
+        `WhatsApp message failed: ${
+          error.response?.data?.message || error.message
+        }`
+      );
     }
   }
 }

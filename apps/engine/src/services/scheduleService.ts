@@ -30,9 +30,9 @@ class ScheduleService {
 
   async initialize() {
     logger.info("Initializing schedule service...");
-    
+
     await this.subscriber.connect();
-    
+
     await this.subscriber.subscribe("workflow:schedule:refresh", (message) => {
       try {
         const { workflowId } = JSON.parse(message);
@@ -42,7 +42,7 @@ class ScheduleService {
         logger.error("Error processing schedule refresh message:", error);
       }
     });
-    
+
     await this.loadActiveSchedules();
     logger.info(`Schedule service initialized with ${this.scheduledJobs.size} active schedules`);
   }
@@ -103,7 +103,7 @@ class ScheduleService {
     logger.info(`Creating cron schedule for workflow ${workflowId} with expression: ${cronExpression}`);
 
     const task = cron.schedule(
-      cronExpression, 
+      cronExpression,
       async (context) => {
         try {
           logger.info(`[CRON TICK] Executing scheduled workflow ${workflowId} at ${new Date().toISOString()}, trigger time: ${context.date}`);

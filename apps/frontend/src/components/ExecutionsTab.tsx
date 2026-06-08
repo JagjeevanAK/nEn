@@ -212,12 +212,11 @@ export const ExecutionsTabImproved = () => {
       <div className="mb-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <h3 className="text-lg font-semibold text-gray-800">Workflow Executions</h3>
-          <div 
-            className={`flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium ${
-              connected 
-                ? 'bg-green-100 text-green-700' 
+          <div
+            className={`flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium ${connected
+                ? 'bg-green-100 text-green-700'
                 : 'bg-gray-100 text-gray-500'
-            }`}
+              }`}
             title={connected ? "Live updates active" : "Connecting..."}
           >
             {connected ? (
@@ -290,8 +289,8 @@ export const ExecutionsTabImproved = () => {
                   <div className="flex items-center gap-4">
                     {/* Active Status Label - Middle */}
                     <span className={`px-2 py-1 rounded text-xs font-medium ${group.isActive
-                        ? 'bg-green-100 text-green-700'
-                        : 'bg-gray-100 text-gray-700'
+                      ? 'bg-green-100 text-green-700'
+                      : 'bg-gray-100 text-gray-700'
                       }`}>
                       {group.isActive ? 'Active' : 'Not Active'}
                     </span>
@@ -359,14 +358,14 @@ export const ExecutionsTabImproved = () => {
 
                               <div className="flex items-center gap-4 shrink-0">
                                 <span className={`px-2 py-1 rounded text-xs font-medium ${exec.status === 'COMPLETED'
-                                    ? 'bg-green-100 text-green-700'
-                                    : exec.status === 'FAILED'
-                                      ? 'bg-red-100 text-red-700'
-                                      : exec.status === 'RUNNING'
-                                        ? 'bg-blue-100 text-blue-700'
-                                        : exec.status === 'QUEUED'
-                                          ? 'bg-yellow-100 text-yellow-700'
-                                          : 'bg-gray-100 text-gray-700'
+                                  ? 'bg-green-100 text-green-700'
+                                  : exec.status === 'FAILED'
+                                    ? 'bg-red-100 text-red-700'
+                                    : exec.status === 'RUNNING'
+                                      ? 'bg-blue-100 text-blue-700'
+                                      : exec.status === 'QUEUED'
+                                        ? 'bg-yellow-100 text-yellow-700'
+                                        : 'bg-gray-100 text-gray-700'
                                   }`}>
                                   {exec.status === 'COMPLETED' ? 'Success' : exec.status === 'FAILED' ? 'Failed' : exec.status}
                                 </span>
@@ -462,8 +461,8 @@ export const ExecutionsTabImproved = () => {
                                                 </div>
                                                 {nodeResult.status && (
                                                   <span className={`px-2 py-1 rounded text-xs font-medium ${nodeResult.status === 'completed'
-                                                      ? 'bg-green-100 text-green-700'
-                                                      : 'bg-red-100 text-red-700'
+                                                    ? 'bg-green-100 text-green-700'
+                                                    : 'bg-red-100 text-red-700'
                                                     }`}>
                                                     {nodeResult.status}
                                                   </span>
